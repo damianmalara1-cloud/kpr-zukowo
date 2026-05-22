@@ -7,6 +7,7 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const GITHUB_REPO = "damianmalara1-cloud/kpr-zukowo";
 const NEWS_PATH = "src/data/news.json";
 const MATCHES_PATH = "src/data/matches.json";
+const TOURNAMENT_PATH = "src/data/turniej-mistrzow.json";
 
 // --- AUTH ---
 
@@ -331,6 +332,75 @@ export async function deleteArticle(id: string) {
       sha,
       `Usunięto artykuł: ${article?.title || id}`
     );
+
+    return { success: true };
+  } catch (e) {
+    return { success: false, error: String(e) };
+  }
+}
+
+// --- TOURNAMENT (Turniej Mistrzów) ---
+
+export interface TournamentMatch {
+  date: string;
+  time: string;
+  home: string;
+  away: string;
+  isKpr: boolean;
+  result: { home: number; away: number } | null;
+}
+
+export async function getTournamentMatches() {
+  const isAuth = await checkAuth();
+  if (!isAuth) return { success: false as const, matches: [] };
+
+  try {
+    const { content } = await getFileFromGitHub(TOURNAMENT_PATH);
+    return { success: true as const, matches: content.matches as TournamentMatch[] };
+  } catch (e) {
+    return { success: false as const, matches: [], error: String(e) };
+  }
+}
+
+export async function updateTournamentResult(
+  index: number,
+  result: { home: number; away: number } | null
+) {
+  const isAuth = await checkAuth();
+  if (!isAuth) return { success: false, error: "Brak autoryzacji" };
+
+  if (result !== null) {
+    const { home, away } = result;
+    if (
+      !Number.isInteger(home) ||
+      !Number.isInteger(away) ||
+      home < 0 ||
+      away < 0 ||
+      home > 199 ||
+      away > 199
+    ) {
+      return { success: false, error: "Nieprawidłowy wynik (0-199)" };
+    }
+  }
+
+  try {
+    const { content, sha } = await getFileFromGitHub(TOURNAMENT_PATH);
+    if (
+      !Array.isArray(content.matches) ||
+      index < 0 ||
+      index >= content.matches.length
+    ) {
+      return { success: false, error: "Nie znaleziono meczu" };
+    }
+
+    const match = content.matches[index];
+    match.result = result;
+
+    const message = result
+      ? `Turniej Mistrzów: ${match.home} ${result.home}:${result.away} ${match.away}`
+      : `Turniej Mistrzów: usunięto wynik ${match.home} — ${match.away}`;
+
+    await updateFileOnGitHub(content, sha, message, TOURNAMENT_PATH);
 
     return { success: true };
   } catch (e) {
