@@ -73,7 +73,10 @@
       "home": "KPR Fit Dieta Żukowo",
       "away": "MKS Olimpia MEDEX Piekary Śląskie",
       "isKpr": true,
-      "result": null
+      "result": {
+        "home": 33,
+        "away": 30
+      }
     },
     {
       "date": "2026-05-23",
