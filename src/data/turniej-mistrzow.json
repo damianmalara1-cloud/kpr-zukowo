@@ -12,8 +12,8 @@
   "format": "Każdy z każdym, 4 drużyny, 3 mecze na drużynę",
   "tieBreaker": "Bez dogrywek — remisy rozstrzygają rzuty karne",
   "broadcast": {
-    "url": "",
-    "platform": "TBA",
+    "url": "https://www.youtube.com/live/UXqjyf0JZrA?si=jYs_RvnfsYfGW_dK",
+    "platform": "YouTube",
     "label": "Oglądaj online"
   },
   "firstKprMatch": {
