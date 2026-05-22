@@ -6,7 +6,7 @@ interface Match {
   home: string;
   away: string;
   isKpr: boolean;
-  result: { home: number; away: number } | null;
+  result: { home: number; away: number; shootoutWinner?: "home" | "away" } | null;
 }
 
 interface Team {
@@ -55,21 +55,42 @@ function buildStandings(teams: Team[], matches: Match[]): Standing[] {
     const away = map.get(m.away);
     if (!home || !away) continue;
 
+    const r = m.result;
+    const isDraw = r.home === r.away;
+    // Remis bez wskazanego zwycięzcy rzutów karnych — mecz traktujemy jak nierozegrany
+    if (isDraw && r.shootoutWinner !== "home" && r.shootoutWinner !== "away") {
+      continue;
+    }
+
     home.played += 1;
     away.played += 1;
-    home.goalsFor += m.result.home;
-    home.goalsAgainst += m.result.away;
-    away.goalsFor += m.result.away;
-    away.goalsAgainst += m.result.home;
+    home.goalsFor += r.home;
+    home.goalsAgainst += r.away;
+    away.goalsFor += r.away;
+    away.goalsAgainst += r.home;
 
-    if (m.result.home >= m.result.away) {
+    if (!isDraw) {
+      // Rozstrzygnięcie w regulaminowym czasie: 3 pkt zwycięzca, 0 pkt przegrany
+      if (r.home > r.away) {
+        home.wins += 1;
+        home.points += 3;
+        away.losses += 1;
+      } else {
+        away.wins += 1;
+        away.points += 3;
+        home.losses += 1;
+      }
+    } else if (r.shootoutWinner === "home") {
+      // Remis → rzuty karne: 2 pkt zwycięzca karnych, 1 pkt przegrany
       home.wins += 1;
       home.points += 2;
       away.losses += 1;
+      away.points += 1;
     } else {
       away.wins += 1;
       away.points += 2;
       home.losses += 1;
+      home.points += 1;
     }
   }
 

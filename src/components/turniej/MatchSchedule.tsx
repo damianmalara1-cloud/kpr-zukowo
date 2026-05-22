@@ -4,7 +4,7 @@ interface Match {
   home: string;
   away: string;
   isKpr: boolean;
-  result: { home: number; away: number } | null;
+  result: { home: number; away: number; shootoutWinner?: "home" | "away" } | null;
 }
 
 interface MatchScheduleProps {
@@ -84,8 +84,15 @@ export default function MatchSchedule({ matches }: MatchScheduleProps) {
                   </div>
 
                   {m.result ? (
-                    <div className="flex-shrink-0 text-2xl md:text-3xl font-bold text-white tabular-nums">
-                      {m.result.home}:{m.result.away}
+                    <div className="flex-shrink-0 text-right">
+                      <div className="text-2xl md:text-3xl font-bold text-white tabular-nums">
+                        {m.result.home}:{m.result.away}
+                      </div>
+                      {m.result.shootoutWinner && (
+                        <div className="text-[10px] md:text-xs uppercase tracking-wider text-white/50 mt-0.5">
+                          po karnych
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="flex-shrink-0 text-xs md:text-sm text-white/40 uppercase tracking-wider">

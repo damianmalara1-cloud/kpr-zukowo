@@ -18,7 +18,7 @@ interface Match {
   home: string;
   away: string;
   isKpr: boolean;
-  result: { home: number; away: number } | null;
+  result: { home: number; away: number; shootoutWinner?: "home" | "away" } | null;
 }
 
 interface VSBattleSliderProps {

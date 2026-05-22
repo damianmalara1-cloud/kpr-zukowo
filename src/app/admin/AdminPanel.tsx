@@ -251,6 +251,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [editingTurniejIndex, setEditingTurniejIndex] = useState<number | null>(null);
   const [turniejHome, setTurniejHome] = useState("");
   const [turniejAway, setTurniejAway] = useState("");
+  const [turniejSO, setTurniejSO] = useState<"" | "home" | "away">("");
   const [savingTurniej, setSavingTurniej] = useState(false);
   const [tournamentError, setTournamentError] = useState("");
 
@@ -356,9 +357,11 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
     if (match.result) {
       setTurniejHome(String(match.result.home));
       setTurniejAway(String(match.result.away));
+      setTurniejSO(match.result.shootoutWinner ?? "");
     } else {
       setTurniejHome("");
       setTurniejAway("");
+      setTurniejSO("");
     }
   }
 
@@ -373,15 +376,23 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
       setTournamentError("Wynik musi być liczbą całkowitą ≥ 0.");
       return;
     }
+    if (home === away && turniejSO === "") {
+      setTournamentError("Remis — zaznacz która drużyna wygrała rzuty karne.");
+      return;
+    }
     setSavingTurniej(true);
     setTournamentError("");
-    const result = await updateTournamentResult(index, { home, away });
+    const payload =
+      home === away
+        ? { home, away, shootoutWinner: turniejSO as "home" | "away" }
+        : { home, away };
+    const res = await updateTournamentResult(index, payload);
     setSavingTurniej(false);
-    if (result.success) {
+    if (res.success) {
       setEditingTurniejIndex(null);
       fetchTournament();
     } else {
-      setTournamentError(result.error || "Błąd zapisu wyniku");
+      setTournamentError(res.error || "Błąd zapisu wyniku");
     }
   }
 
@@ -792,8 +803,12 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         {activeTab === "tournament" && (
           <>
             <h2 className="text-2xl font-bold text-navy mb-2">Turniej Mistrzów</h2>
-            <p className="text-gray-500 text-sm mb-8">
+            <p className="text-gray-500 text-sm mb-2">
               Wpisz wynik — tabela turnieju i terminarz na stronie przeliczą się automatycznie.
+            </p>
+            <p className="text-gray-400 text-xs mb-8">
+              Punktacja: 3 pkt — wygrana w regulaminowym czasie · 2 pkt — wygrana po karnych ·
+              1 pkt — porażka po karnych · 0 pkt — porażka. Przy remisie panel zapyta, kto wygrał karne.
             </p>
 
             {tournamentError && (
@@ -871,32 +886,72 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 
                       {/* Inline result edit form */}
                       {isEditing && (
-                        <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                          <span className="text-sm text-gray-500 truncate max-w-[35%]">
-                            {match.home}
-                          </span>
-                          <input
-                            type="number"
-                            min="0"
-                            max="199"
-                            value={turniejHome}
-                            onChange={(e) => setTurniejHome(e.target.value)}
-                            className="w-14 px-2 py-1.5 border border-gray-300 rounded-lg text-center font-bold text-navy focus:ring-2 focus:ring-navy focus:border-navy outline-none text-sm"
-                            autoFocus
-                          />
-                          <span className="font-bold text-gray-400">:</span>
-                          <input
-                            type="number"
-                            min="0"
-                            max="199"
-                            value={turniejAway}
-                            onChange={(e) => setTurniejAway(e.target.value)}
-                            className="w-14 px-2 py-1.5 border border-gray-300 rounded-lg text-center font-bold text-navy focus:ring-2 focus:ring-navy focus:border-navy outline-none text-sm"
-                          />
-                          <span className="text-sm text-gray-500 truncate max-w-[35%]">
-                            {match.away}
-                          </span>
-                          <div className="flex items-center gap-3 ml-auto">
+                        <div className="mt-3 pt-3 border-t border-gray-100 space-y-3">
+                          {/* Wynik */}
+                          <div className="flex flex-wrap items-center gap-3">
+                            <span className="text-sm text-gray-500 truncate max-w-[35%]">
+                              {match.home}
+                            </span>
+                            <input
+                              type="number"
+                              min="0"
+                              max="199"
+                              value={turniejHome}
+                              onChange={(e) => setTurniejHome(e.target.value)}
+                              className="w-14 px-2 py-1.5 border border-gray-300 rounded-lg text-center font-bold text-navy focus:ring-2 focus:ring-navy focus:border-navy outline-none text-sm"
+                              autoFocus
+                            />
+                            <span className="font-bold text-gray-400">:</span>
+                            <input
+                              type="number"
+                              min="0"
+                              max="199"
+                              value={turniejAway}
+                              onChange={(e) => setTurniejAway(e.target.value)}
+                              className="w-14 px-2 py-1.5 border border-gray-300 rounded-lg text-center font-bold text-navy focus:ring-2 focus:ring-navy focus:border-navy outline-none text-sm"
+                            />
+                            <span className="text-sm text-gray-500 truncate max-w-[35%]">
+                              {match.away}
+                            </span>
+                          </div>
+
+                          {/* Zwycięzca rzutów karnych — tylko gdy remis */}
+                          {turniejHome.trim() !== "" &&
+                            turniejAway.trim() !== "" &&
+                            Number(turniejHome) === Number(turniejAway) && (
+                              <div className="bg-red/5 border border-red/20 rounded-lg p-3">
+                                <p className="text-xs font-semibold text-red mb-2 uppercase tracking-wider">
+                                  Remis — kto wygrał rzuty karne?
+                                </p>
+                                <div className="flex flex-wrap gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => setTurniejSO("home")}
+                                    className={`text-sm font-semibold py-1.5 px-3 rounded-lg border transition-colors ${
+                                      turniejSO === "home"
+                                        ? "bg-navy text-white border-navy"
+                                        : "bg-white text-gray-600 border-gray-300 hover:border-navy"
+                                    }`}
+                                  >
+                                    {match.home}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setTurniejSO("away")}
+                                    className={`text-sm font-semibold py-1.5 px-3 rounded-lg border transition-colors ${
+                                      turniejSO === "away"
+                                        ? "bg-navy text-white border-navy"
+                                        : "bg-white text-gray-600 border-gray-300 hover:border-navy"
+                                    }`}
+                                  >
+                                    {match.away}
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                          {/* Akcje */}
+                          <div className="flex items-center gap-3">
                             {match.result && (
                               <button
                                 onClick={() => handleClearTurniej(index)}
@@ -909,7 +964,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                             <button
                               onClick={() => handleSaveTurniej(index)}
                               disabled={savingTurniej}
-                              className="bg-navy hover:bg-navy-dark disabled:bg-gray-300 text-white font-semibold py-1.5 px-4 rounded-lg transition-colors text-sm"
+                              className="ml-auto bg-navy hover:bg-navy-dark disabled:bg-gray-300 text-white font-semibold py-1.5 px-4 rounded-lg transition-colors text-sm"
                             >
                               {savingTurniej ? "Zapisuję..." : "Zapisz"}
                             </button>

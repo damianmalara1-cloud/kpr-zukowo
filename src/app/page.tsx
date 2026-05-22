@@ -46,7 +46,14 @@ export const metadata: Metadata = {
   },
 };
 
-type Match = (typeof data.matches)[number];
+type Match = {
+  date: string;
+  time: string;
+  home: string;
+  away: string;
+  isKpr: boolean;
+  result: { home: number; away: number; shootoutWinner?: "home" | "away" } | null;
+};
 
 function ResultHero({ variant }: { variant: "awans" | "brak" }) {
   const isAwans = variant === "awans";

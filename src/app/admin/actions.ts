@@ -347,7 +347,7 @@ export interface TournamentMatch {
   home: string;
   away: string;
   isKpr: boolean;
-  result: { home: number; away: number } | null;
+  result: { home: number; away: number; shootoutWinner?: "home" | "away" } | null;
 }
 
 export async function getTournamentMatches() {
@@ -364,10 +364,14 @@ export async function getTournamentMatches() {
 
 export async function updateTournamentResult(
   index: number,
-  result: { home: number; away: number } | null
+  result: { home: number; away: number; shootoutWinner?: "home" | "away" } | null
 ) {
   const isAuth = await checkAuth();
   if (!isAuth) return { success: false, error: "Brak autoryzacji" };
+
+  let normalized:
+    | { home: number; away: number; shootoutWinner?: "home" | "away" }
+    | null = null;
 
   if (result !== null) {
     const { home, away } = result;
@@ -380,6 +384,16 @@ export async function updateTournamentResult(
       away > 199
     ) {
       return { success: false, error: "Nieprawidłowy wynik (0-199)" };
+    }
+    if (home === away) {
+      // Remis w regulaminowym czasie — wymagany zwycięzca rzutów karnych
+      if (result.shootoutWinner !== "home" && result.shootoutWinner !== "away") {
+        return { success: false, error: "Remis — wskaż kto wygrał rzuty karne." };
+      }
+      normalized = { home, away, shootoutWinner: result.shootoutWinner };
+    } else {
+      // Rozstrzygnięcie w regulaminowym czasie — bez rzutów karnych
+      normalized = { home, away };
     }
   }
 
@@ -394,11 +408,18 @@ export async function updateTournamentResult(
     }
 
     const match = content.matches[index];
-    match.result = result;
+    match.result = normalized;
 
-    const message = result
-      ? `Turniej Mistrzów: ${match.home} ${result.home}:${result.away} ${match.away}`
-      : `Turniej Mistrzów: usunięto wynik ${match.home} — ${match.away}`;
+    let message: string;
+    if (!normalized) {
+      message = `Turniej Mistrzów: usunięto wynik ${match.home} — ${match.away}`;
+    } else if (normalized.shootoutWinner) {
+      const winner =
+        normalized.shootoutWinner === "home" ? match.home : match.away;
+      message = `Turniej Mistrzów: ${match.home} ${normalized.home}:${normalized.away} ${match.away} (karne: ${winner})`;
+    } else {
+      message = `Turniej Mistrzów: ${match.home} ${normalized.home}:${normalized.away} ${match.away}`;
+    }
 
     await updateFileOnGitHub(content, sha, message, TOURNAMENT_PATH);
 
