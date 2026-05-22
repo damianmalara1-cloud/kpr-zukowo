@@ -62,7 +62,10 @@
       "home": "SPR PURINA Kąty Wrocławskie",
       "away": "KSSPR Końskie",
       "isKpr": false,
-      "result": null
+      "result": {
+        "home": 35,
+        "away": 28
+      }
     },
     {
       "date": "2026-05-22",
