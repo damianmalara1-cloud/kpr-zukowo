@@ -84,7 +84,10 @@
       "home": "MKS Olimpia MEDEX Piekary Śląskie",
       "away": "SPR PURINA Kąty Wrocławskie",
       "isKpr": false,
-      "result": null
+      "result": {
+        "home": 23,
+        "away": 29
+      }
     },
     {
       "date": "2026-05-23",
