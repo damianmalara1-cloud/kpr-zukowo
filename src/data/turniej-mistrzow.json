@@ -95,7 +95,10 @@
       "home": "KPR Fit Dieta Żukowo",
       "away": "KSSPR Końskie",
       "isKpr": true,
-      "result": null
+      "result": {
+        "home": 30,
+        "away": 29
+      }
     },
     {
       "date": "2026-05-24",
