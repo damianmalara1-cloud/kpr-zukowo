@@ -17,7 +17,7 @@ const SHARE_TITLE = baraz.share.title;
 const SHARE_TEXT = baraz.share.text;
 
 export const metadata: Metadata = {
-  title: "Pierwszy mecz dwumeczu o Ligę Centralną · 31.05.2026 · KPR Fit Dieta Żukowo",
+  title: "KPR Fit Dieta Żukowo",
   description:
     "KPR Fit Dieta Żukowo zagra u siebie z UKS Anilana Łódź pierwszy mecz dwumeczu o awans do Ligi Centralnej. Niedziela 31 maja 2026, godz. 17:00, ul. Armii Krajowej 2e w Żukowie. Wstęp wolny.",
   alternates: { canonical: "https://kprzukowo.pl/" },
