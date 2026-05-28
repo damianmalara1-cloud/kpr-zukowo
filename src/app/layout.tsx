@@ -61,7 +61,7 @@ const jsonLd = {
   "@type": "SportsTeam",
   "@id": "https://kprzukowo.pl/#organization",
   name: "KPR Fit Dieta Żukowo",
-  alternateName: "KPR Żukowo",
+  alternateName: "KPR Fit Dieta Żukowo",
   url: "https://kprzukowo.pl",
   logo: "https://kprzukowo.pl/images/logo/kpr_zukowo_beztla.png",
   image: "https://kprzukowo.pl/images/og-image.jpg",
