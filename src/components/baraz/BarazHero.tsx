@@ -158,8 +158,8 @@ export default function BarazHero({
           <span className="font-display text-white">{awayTeam}</span>
         </p>
         <p className="text-base md:text-xl text-white/65 max-w-2xl mb-12 animate-fade-in-up animate-delay-200">
-          Pierwszy mecz dwumeczu o awans do Ligi Centralnej. U siebie, na własnej hali.
-          Wstęp wolny — przyjdź i zbudujmy zaliczkę przed rewanżem w Łodzi.
+          Pierwszy mecz 35:35. Dziś rewanż w Łodzi rozstrzyga awans do Ligi Centralnej.
+          Transmisja na żywo na YouTube — kanał Handball Polska. Bądźcie z nami przed ekranami.
         </p>
 
         {/* Share */}

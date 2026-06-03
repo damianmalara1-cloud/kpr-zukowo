@@ -2,15 +2,21 @@
   "format": {
     "type": "dwumecz",
     "label": "Półfinał awansu — dwumecz",
-    "leg": 1,
+    "leg": 2,
     "totalLegs": 2,
-    "legLabel": "Pierwszy mecz dwumeczu",
-    "returnLeg": "Rewanż w Łodzi (TBA)"
+    "legLabel": "Rewanż — mecz o awans",
+    "returnLeg": "Rewanż w Łodzi"
+  },
+  "firstLeg": {
+    "result": "35:35",
+    "venue": "Żukowo",
+    "label": "Pierwszy mecz",
+    "note": "Pierwszy mecz w Żukowie zakończył się remisem 35:35. Wszystko rozstrzygnie się w Łodzi."
   },
   "match": {
-    "date": "2026-05-31",
-    "time": "17:00",
-    "weekday": "niedziela",
+    "date": "2026-06-03",
+    "time": "19:00",
+    "weekday": "środa",
     "home": {
       "name": "KPR Fit Dieta Żukowo",
       "shortName": "KPR Fit Dieta Żukowo",
@@ -23,12 +29,18 @@
       "logo": "/images/opponents/anilana-lodz.png"
     },
     "venue": {
-      "name": "Szkoła Podstawowa nr 2 im. Jana Heweliusza",
-      "street": "ul. Armii Krajowej 2e",
-      "postalCode": "83-330",
-      "city": "Żukowo",
-      "mapsQuery": "Szkoła Podstawowa nr 2 im. Jana Heweliusza, ul. Armii Krajowej 2e, 83-330 Żukowo"
+      "name": "Łódź",
+      "street": "",
+      "postalCode": "",
+      "city": "Łódź",
+      "mapsQuery": "Łódź"
     }
+  },
+  "broadcast": {
+    "label": "Transmisja na żywo",
+    "channel": "Handball Polska",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/channel/UCzD7x00lxKYrXJDyTCofx1w"
   },
   "video": {
     "src": "/video/baraz-hero.mp4",
@@ -36,7 +48,7 @@
   },
   "share": {
     "url": "https://kprzukowo.pl/",
-    "title": "Pierwszy mecz dwumeczu o Ligę Centralną — KPR Fit Dieta Żukowo vs UKS Anilana Łódź",
-    "text": "31 maja, niedziela, 17:00. KPR Fit Dieta Żukowo gra w domu pierwszy mecz dwumeczu z UKS Anilana Łódź o awans do Ligi Centralnej. Hala Armii Krajowej 2e. Wstęp wolny. Przyjdź — trybuny są ósmym zawodnikiem."
+    "title": "Rewanż o Ligę Centralną — Anilana Łódź vs KPR Fit Dieta Żukowo, transmisja na żywo",
+    "text": "Pierwszy mecz 35:35. Dziś, w środę 3 czerwca o 19:00, rewanż w Łodzi rozstrzygnie awans do Ligi Centralnej. Transmisja na żywo na YouTube — kanał Handball Polska. Bądźcie z nami przed ekranami."
   }
 }

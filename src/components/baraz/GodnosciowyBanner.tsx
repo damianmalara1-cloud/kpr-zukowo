@@ -9,15 +9,14 @@ export default function GodnosciowyBanner() {
 
       <div className="relative max-w-4xl mx-auto px-4 text-center">
         <p className="text-xs md:text-sm font-bold uppercase tracking-[0.4em] text-red/80 mb-6 scroll-fade-up">
-          Po Kielcach
+          Pierwszy mecz
         </p>
         <h2 className="font-display text-4xl md:text-6xl leading-tight scroll-3d-up">
-          Po finale na karne.<br />
-          <span className="text-red">Walka trwa.</span>
+          Pierwszy mecz: <span className="text-red">35:35</span>.<br />
+          Wszystko gra się dziś.
         </h2>
         <p className="text-base md:text-xl text-white/75 mt-6 max-w-2xl mx-auto scroll-fade-up">
-          Turniej Mistrzów rozstrzygnął się serią rzutów karnych. Awans bezpośredni nie poszedł
-          — ale baraż jest. <span className="text-white font-semibold">Dwumecz o Ligę Centralną. Pierwsza odsłona u nas, w Żukowie. Rewanż w Łodzi.</span>
+          Po remisie w Żukowie dwumecz jest otwarty jak nigdy. <span className="text-white font-semibold">Dziś rewanż w Łodzi rozstrzygnie awans do Ligi Centralnej. Jedna setka, jeden awans — zaczynamy od zera.</span>
         </p>
       </div>
     </section>

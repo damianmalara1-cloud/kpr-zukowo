@@ -3,17 +3,16 @@ interface BarazMatchCardProps {
   time: string;
   weekday: string;
   legLabel: string;
-  returnLeg: string;
+  firstLegResult: string;
   homeName: string;
   homeLogo: string;
   awayName: string;
   awayLogo: string;
   awayCity: string;
-  venueName: string;
-  venueStreet: string;
-  venuePostal: string;
   venueCity: string;
-  mapsQuery: string;
+  broadcastChannel: string;
+  broadcastPlatform: string;
+  broadcastUrl: string;
 }
 
 export default function BarazMatchCard({
@@ -21,21 +20,19 @@ export default function BarazMatchCard({
   time,
   weekday,
   legLabel,
-  returnLeg,
+  firstLegResult,
   homeName,
   homeLogo,
   awayName,
   awayLogo,
   awayCity,
-  venueName,
-  venueStreet,
-  venuePostal,
   venueCity,
-  mapsQuery,
+  broadcastChannel,
+  broadcastPlatform,
+  broadcastUrl,
 }: BarazMatchCardProps) {
   const day = new Date(date).toLocaleDateString("pl-PL", { day: "2-digit" });
   const month = new Date(date).toLocaleDateString("pl-PL", { month: "long" });
-  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 
   return (
     <section className="relative bg-white py-24 md:py-32 overflow-hidden">
@@ -45,10 +42,10 @@ export default function BarazMatchCard({
             {legLabel}
           </p>
           <h2 className="font-display text-huge text-navy scroll-3d-up">
-            Zaliczka zaczyna się tu.
+            Wszystko gra się dziś.
           </h2>
           <p className="text-sm md:text-base text-gray-500 mt-4 scroll-fade-up max-w-xl mx-auto">
-            Rewanż: {returnLeg}. Wynik dwumeczu rozstrzygnie awans.
+            Pierwszy mecz {firstLegResult}. Rewanż w Łodzi rozstrzygnie awans do Ligi Centralnej.
           </p>
         </div>
 
@@ -74,9 +71,19 @@ export default function BarazMatchCard({
             </div>
           </div>
 
+          {/* Pierwszy mecz — wynik */}
+          <div className="bg-red text-white py-4 px-6 text-center">
+            <span className="text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-white/80">
+              Pierwszy mecz w Żukowie
+            </span>
+            <span className="font-display text-2xl md:text-3xl ml-3 align-middle">
+              {firstLegResult}
+            </span>
+          </div>
+
           {/* Middle: drużyny */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center py-10 md:py-14 px-4 md:px-10 gap-4 md:gap-10">
-            {/* Home */}
+            {/* Home — KPR */}
             <div className="text-center">
               <div className="relative w-20 h-20 md:w-28 md:h-28 mx-auto mb-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,9 +96,6 @@ export default function BarazMatchCard({
               <div className="font-display text-base md:text-2xl text-navy leading-tight">
                 {homeName}
               </div>
-              <div className="text-xs md:text-sm text-gray-500 uppercase tracking-wider mt-1">
-                Gospodarz
-              </div>
             </div>
 
             {/* VS */}
@@ -99,7 +103,7 @@ export default function BarazMatchCard({
               <div className="font-display text-3xl md:text-5xl text-red">VS</div>
             </div>
 
-            {/* Away */}
+            {/* Away — Anilana (gospodarz rewanżu) */}
             <div className="text-center">
               <div className="relative w-20 h-20 md:w-28 md:h-28 mx-auto mb-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -113,50 +117,49 @@ export default function BarazMatchCard({
                 {awayName}
               </div>
               <div className="text-xs md:text-sm text-gray-500 uppercase tracking-wider mt-1">
-                {awayCity}
+                Gospodarz · {awayCity}
               </div>
             </div>
           </div>
 
-          {/* Bottom: venue */}
+          {/* Bottom: transmisja */}
           <div className="bg-gray-50 border-t-2 border-gray-200 py-6 md:py-8 px-6 md:px-10">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 items-center">
               <div>
                 <div className="text-xs font-bold uppercase tracking-[0.3em] text-red mb-2">
-                  Hala
+                  Transmisja na żywo
                 </div>
                 <div className="font-display text-lg md:text-2xl text-navy leading-tight">
-                  {venueName}
+                  {broadcastChannel}
                 </div>
                 <div className="text-sm md:text-base text-gray-600 mt-1">
-                  {venueStreet} · {venuePostal} {venueCity}
+                  {broadcastPlatform} · mecz w {venueCity}
                 </div>
               </div>
               <a
-                href={mapsLink}
+                href={broadcastUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-navy hover:bg-navy-dark text-white font-bold py-3 px-6 uppercase tracking-wider text-sm md:text-base transition-[transform,background-color] hover:scale-105 self-start md:self-center"
+                className="inline-flex items-center gap-2 bg-red hover:bg-red/90 text-white font-bold py-3 px-6 uppercase tracking-wider text-sm md:text-base transition-[transform,background-color] hover:scale-105 self-start md:self-center"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                 </svg>
-                Pokaż na mapie
+                Oglądaj na YouTube
               </a>
             </div>
           </div>
         </div>
 
-        {/* CTA — wstęp wolny */}
+        {/* CTA — oglądaj na żywo */}
         <div className="text-center mt-12 scroll-fade-up">
-          <div className="inline-flex items-center gap-3 bg-red text-white font-display text-2xl md:text-3xl py-4 px-10 uppercase tracking-wider">
-            <span className="text-white/70">★</span>
-            Wstęp wolny
-            <span className="text-white/70">★</span>
+          <div className="inline-flex items-center gap-3 bg-navy text-white font-display text-2xl md:text-3xl py-4 px-10 uppercase tracking-wider">
+            <span className="text-red">★</span>
+            Oglądaj na żywo
+            <span className="text-red">★</span>
           </div>
           <p className="text-base md:text-lg text-gray-600 mt-6 max-w-xl mx-auto">
-            Trybuny są ósmym zawodnikiem. Przyjdź. Krzycz. Zostań do końca.
+            Nie możesz być w Łodzi? Włącz transmisję, ściągnij ekipę i krzyczcie razem z nami. Trybuny są wszędzie tam, gdzie my.
           </p>
         </div>
       </div>
