@@ -433,6 +433,55 @@ button, .btn {
   animation: flag-wave 4s ease-in-out infinite;
 }
 
+/* === AWANS — celebracja Ligi Centralnej === */
+@keyframes awans-pop {
+  0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+  60% { transform: scale(1.08) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-awans-pop {
+  animation: awans-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes awans-shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.awans-gold {
+  background: linear-gradient(
+    100deg,
+    #b45309 0%,
+    #fbbf24 25%,
+    #fffbeb 50%,
+    #fbbf24 75%,
+    #b45309 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: awans-shine 3.5s linear infinite;
+}
+
+@keyframes awans-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-awans-bob {
+  animation: awans-bob 3s ease-in-out infinite;
+}
+
+@keyframes awans-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.awans-bg {
+  background: linear-gradient(135deg, #152d4a 0%, #1e3a5f 40%, #b91c1c 100%);
+  background-size: 200% 200%;
+  animation: awans-bg 12s ease infinite;
+}
+
 /* Prefers-reduced-motion (a11y) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
