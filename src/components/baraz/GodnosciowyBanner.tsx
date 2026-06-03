@@ -13,7 +13,7 @@ export default function GodnosciowyBanner() {
         </p>
         <h2 className="font-display text-4xl md:text-6xl leading-tight scroll-3d-up">
           Pierwszy mecz: <span className="text-red">35:35</span>.<br />
-          Wszystko gra się dziś.
+          Dziś gramy o wszystko.
         </h2>
         <p className="text-base md:text-xl text-white/75 mt-6 max-w-2xl mx-auto scroll-fade-up">
           Po remisie w Żukowie dwumecz jest otwarty jak nigdy. <span className="text-white font-semibold">Dziś rewanż w Łodzi rozstrzygnie awans do Ligi Centralnej. Jedna setka, jeden awans — zaczynamy od zera.</span>

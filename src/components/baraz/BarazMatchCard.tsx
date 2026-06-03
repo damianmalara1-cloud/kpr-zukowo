@@ -42,7 +42,7 @@ export default function BarazMatchCard({
             {legLabel}
           </p>
           <h2 className="font-display text-huge text-navy scroll-3d-up">
-            Wszystko gra się dziś.
+            Dziś gramy o wszystko.
           </h2>
           <p className="text-sm md:text-base text-gray-500 mt-4 scroll-fade-up max-w-xl mx-auto">
             Pierwszy mecz {firstLegResult}. Rewanż w Łodzi rozstrzygnie awans do Ligi Centralnej.
