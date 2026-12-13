@@ -2,8 +2,8 @@ import Link from "next/link";
 import news from "@/data/news.json";
 
 export const metadata = {
-  title: "Aktualności | KPR Fit Dieta Żukowo",
-  description: "Najnowsze wiadomości z KPR Fit Dieta Żukowo. Bądź na bieżąco!",
+  title: "Aktualności | OX System KPR Żukowo",
+  description: "Najnowsze wiadomości z OX System KPR Żukowo. Bądź na bieżąco!",
 };
 
 function formatDate(dateString: string) {
@@ -32,7 +32,7 @@ export default function AktualnosciPage() {
         <div className="relative max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Aktualności</h1>
           <p className="text-xl text-gray-200">
-            Bądź na bieżąco z życiem klubu
+            Relacje i wiadomości z życia klubu
           </p>
         </div>
       </div>

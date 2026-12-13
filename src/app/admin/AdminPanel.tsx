@@ -471,26 +471,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           >
             Aktualności
           </button>
-          <button
-            onClick={() => setActiveTab("matches")}
-            className={`px-5 py-2 rounded-md text-sm font-semibold transition-colors ${
-              activeTab === "matches"
-                ? "bg-white text-navy shadow-sm"
-                : "text-gray-500 hover:text-navy"
-            }`}
-          >
-            Mecze
-          </button>
-          <button
-            onClick={() => setActiveTab("tournament")}
-            className={`px-5 py-2 rounded-md text-sm font-semibold transition-colors ${
-              activeTab === "tournament"
-                ? "bg-white text-navy shadow-sm"
-                : "text-gray-500 hover:text-navy"
-            }`}
-          >
-            Turniej
-          </button>
+          {/* Zakładki „Mecze" i „Turniej" schowane: terminarz i wyniki idą teraz z ZPRP (src/lib/zprp.ts). */}
         </div>
 
         {/* === NEWS TAB === */}

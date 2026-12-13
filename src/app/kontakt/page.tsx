@@ -2,8 +2,8 @@ import { LocationIcon, MailIcon, PhoneIcon } from "@/components/Icons";
 import ContactForm from "./ContactForm";
 
 export const metadata = {
-  title: "Kontakt | KPR Fit Dieta Żukowo",
-  description: "Skontaktuj się z KPR Fit Dieta Żukowo. Współpraca, pytania, media.",
+  title: "Kontakt | OX System KPR Żukowo",
+  description: "Skontaktuj się z OX System KPR Żukowo. Współpraca, pytania, media.",
 };
 
 export default function KontaktPage() {
@@ -110,11 +110,7 @@ export default function KontaktPage() {
               <div className="space-y-3">
                 <div className="bg-white rounded-lg p-4 border border-gray-200 hover:border-navy/30 hover:shadow-md transition-[border-color,box-shadow]">
                   <p className="font-medium text-navy">Współpraca sponsorska</p>
-                  <p className="text-sm text-gray-500">Oferty, pakiety, indywidualne rozwiązania</p>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-gray-200 hover:border-navy/30 hover:shadow-md transition-[border-color,box-shadow]">
-                  <p className="font-medium text-navy">Mecenat</p>
-                  <p className="text-sm text-gray-500">Dołączenie do Rady Mecenasów</p>
+                  <p className="text-sm text-gray-500">Sponsoring i partnerstwo z klubem</p>
                 </div>
                 <div className="bg-white rounded-lg p-4 border border-gray-200 hover:border-navy/30 hover:shadow-md transition-[border-color,box-shadow]">
                   <p className="font-medium text-navy">Treningi</p>

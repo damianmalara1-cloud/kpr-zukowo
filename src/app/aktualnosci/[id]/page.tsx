@@ -22,9 +22,9 @@ function formatDate(dateString: string) {
 export async function generateMetadata({ params }: PageProps) {
   const { id } = await params;
   const article = news.news.find((n) => n.id === id);
-  if (!article) return { title: "Nie znaleziono | KPR Fit Dieta Żukowo" };
+  if (!article) return { title: "Nie znaleziono | OX System KPR Żukowo" };
   return {
-    title: `${article.title} | KPR Fit Dieta Żukowo`,
+    title: `${article.title} | OX System KPR Żukowo`,
     description: article.excerpt,
     openGraph: {
       title: article.title,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps) {
       type: "article",
       publishedTime: article.date,
       locale: "pl_PL",
-      siteName: "KPR Fit Dieta Żukowo",
+      siteName: "OX System KPR Żukowo",
       ...(article.image
         ? { images: [{ url: article.image, alt: article.title }] }
         : {}),
@@ -56,12 +56,12 @@ export default async function ArticlePage({ params }: PageProps) {
     author: {
       "@type": "Organization",
       "@id": "https://kprzukowo.pl/#organization",
-      name: "KPR Fit Dieta Żukowo",
+      name: "OX System KPR Żukowo",
     },
     publisher: {
       "@type": "Organization",
       "@id": "https://kprzukowo.pl/#organization",
-      name: "KPR Fit Dieta Żukowo",
+      name: "OX System KPR Żukowo",
       logo: {
         "@type": "ImageObject",
         url: "https://kprzukowo.pl/images/logo/kpr_zukowo_beztla.png",

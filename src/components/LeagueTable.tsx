@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TrophyIcon } from "@/components/Icons";
+import { LEAGUE_NAME, SEASON, ZPRP_URL, isClub as isKpr } from "@/lib/club";
 
 interface TeamRow {
   position: number;
@@ -20,10 +21,6 @@ interface LeagueTableProps {
 export default function LeagueTable({ teams }: LeagueTableProps) {
   if (!teams || teams.length === 0) return null;
 
-  const top5 = teams.slice(0, 5);
-  const isKpr = (name: string) =>
-    name.toLowerCase().includes("żukowo") || name.toLowerCase().includes("zukow");
-
   return (
     <section className="py-16 bg-white">
       <div className="max-w-4xl mx-auto px-4">
@@ -31,7 +28,7 @@ export default function LeagueTable({ teams }: LeagueTableProps) {
           Tabela ligowa
         </h2>
         <p className="text-center text-gray-500 text-sm mb-8">
-          I Liga Mężczyzn — Sezon 2025/2026
+          {LEAGUE_NAME} Mężczyzn, sezon {SEASON}
         </p>
 
         <div className="overflow-hidden rounded-2xl shadow-lg">
@@ -49,7 +46,7 @@ export default function LeagueTable({ teams }: LeagueTableProps) {
               </tr>
             </thead>
             <tbody>
-              {top5.map((team) => {
+              {teams.map((team) => {
                 const isLeader = team.position === 1;
                 const isClub = isKpr(team.name);
 
@@ -111,12 +108,12 @@ export default function LeagueTable({ teams }: LeagueTableProps) {
 
         <div className="mt-4 text-center">
           <Link
-            href="https://rozgrywki.zprp.pl/?Sezon=194&Rozgrywki=11601&Tabela=6"
+            href={`${ZPRP_URL}&Tabela=6`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-red hover:text-red-dark font-semibold transition-colors inline-flex items-center gap-2 group text-sm"
           >
-            Zobacz pełną tabelę na zprp.pl
+            Tabela na zprp.pl
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </Link>
         </div>

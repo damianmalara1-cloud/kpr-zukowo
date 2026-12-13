@@ -2,7 +2,7 @@ import { checkAuth } from "./actions";
 import AdminPanel from "./AdminPanel";
 
 export const metadata = {
-  title: "Admin | KPR Fit Dieta Żukowo",
+  title: "Admin | OX System KPR Żukowo",
   robots: "noindex, nofollow",
 };
 

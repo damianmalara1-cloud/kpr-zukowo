@@ -2,8 +2,8 @@ import Link from "next/link";
 import { TicketIcon, FlameIcon, UsersIcon } from "@/components/Icons";
 
 export const metadata = {
-  title: "Kibice & Społeczność | KPR Fit Dieta Żukowo",
-  description: "Dołącz do społeczności KPR Fit Dieta Żukowo. Tu zaczyna się historia!",
+  title: "Kibice & Społeczność | OX System KPR Żukowo",
+  description: "Dołącz do społeczności OX System KPR Żukowo. Tu zaczyna się historia!",
 };
 
 export default function KibicePage() {
@@ -31,14 +31,11 @@ export default function KibicePage() {
             Więcej niż klub – to społeczność
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed mb-8">
-            KPR Fit Dieta Żukowo to miejsce, gdzie spotykają się pokolenia.
+            OX System KPR Żukowo to miejsce, gdzie spotykają się pokolenia.
             Dzieci, rodzice, dziadkowie – wszyscy razem kibicują naszej drużynie.
             Każdy mecz domowy to święto dla całej społeczności Żukowa i okolic.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <div className="bg-navy/5 rounded-full px-6 py-2 hover:bg-navy/10 transition-colors">
-              <span className="text-navy font-semibold">Darmowy wstęp</span>
-            </div>
             <div className="bg-navy/5 rounded-full px-6 py-2 hover:bg-navy/10 transition-colors">
               <span className="text-navy font-semibold">Rodzinna atmosfera</span>
             </div>
@@ -61,9 +58,9 @@ export default function KibicePage() {
               <div className="w-16 h-16 bg-navy/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <TicketIcon className="w-8 h-8 text-navy" />
               </div>
-              <h3 className="font-semibold text-navy mb-2">Wstęp wolny</h3>
+              <h3 className="font-semibold text-navy mb-2">Liga Centralna w Żukowie</h3>
               <p className="text-gray-500 text-sm">
-                Wszystkie mecze domowe są bezpłatne. Przyjdź z całą rodziną!
+                Drugi poziom rozgrywek w Polsce na hali przy Armii Krajowej. Informacje o wejściu na mecz podajemy przed każdym spotkaniem.
               </p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-md text-center hover:shadow-lg hover:-translate-y-1 transition-[transform,box-shadow]">
@@ -103,7 +100,7 @@ export default function KibicePage() {
               <div>
                 <h3 className="font-semibold text-navy mb-1">Przyjdź na mecz</h3>
                 <p className="text-gray-600 text-sm">
-                  Sprawdź terminarz i zarezerwuj sobie czas. Pamiętaj – wstęp wolny!
+                  Sprawdź terminarz i zarezerwuj sobie czas.
                 </p>
               </div>
             </div>

@@ -1,40 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CLUB_NAME, LEAGUE_NAME, SEASON } from "@/lib/club";
+import type { TableRow } from "@/lib/zprp";
 
-export default function HeroSlider() {
+interface HeroSliderProps {
+  /** wiersz naszego zespołu w tabeli; bez niego pasek liczb się nie pokazuje */
+  standing?: TableRow | null;
+}
+
+export default function HeroSlider({ standing }: HeroSliderProps) {
   return (
     <section className="relative min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
       <div className="absolute inset-0">
         <Image
           src="/images/Grupa-7.jpg"
-          alt="KPR Fit Dieta Żukowo — drużyna piłki ręcznej"
+          alt="Drużyna KPR Żukowo świętuje awans do Ligi Centralnej, czerwiec 2026"
           fill
+          sizes="100vw"
           className="object-cover object-top"
           priority
           quality={85}
         />
       </div>
 
-      {/* Overlay gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/50 to-navy/80"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/70 to-navy/85"></div>
 
-      {/* Content */}
       <div className="relative z-10 text-center text-white px-4 pb-20 max-w-4xl mx-auto">
+        <p className="text-sm md:text-base font-bold uppercase tracking-[0.3em] text-white mb-4">
+          {LEAGUE_NAME} {SEASON}
+        </p>
         <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in drop-shadow-lg">
           Tu zaczyna się <span className="text-red">historia</span>
         </h1>
-        <p className="text-xl md:text-2xl text-gray-200 mb-8">
-          KPR Fit Dieta Żukowo – piłka ręczna, emocje i społeczność
-        </p>
+        <p className="text-xl md:text-2xl text-white mb-8">{CLUB_NAME}. Piłka ręczna z Kaszub.</p>
 
-        {/* CTA */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
           <Link
             href="/mecze"
-            className="bg-red hover:bg-red-dark text-white font-semibold py-4 px-10 rounded-lg text-lg hover:scale-[1.02] shadow-lg transition-[color,background-color,transform]"
+            className="bg-red hover:bg-red-dark text-white font-semibold py-4 px-10 rounded-lg text-lg hover:scale-[1.02] shadow-lg transition-[background-color,transform]"
           >
-            Zobacz najbliższy mecz
+            Terminarz i wyniki
           </Link>
           <Link
             href="/o-klubie"
@@ -45,26 +50,28 @@ export default function HeroSlider() {
           </Link>
         </div>
 
-        {/* Social proof bar */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm md:text-base text-white/80">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white">24+</span>
-            <span>Partnerów</span>
-          </div>
-          <div className="hidden sm:block w-px h-8 bg-white/30"></div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white">Od 2017</span>
-            <span>Roku</span>
-          </div>
-          <div className="hidden sm:block w-px h-8 bg-white/30"></div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white">100%</span>
-            <span>Darmowe wejście</span>
-          </div>
-        </div>
+        {standing && (
+          <dl className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 md:gap-x-10 rounded-xl bg-navy-dark/70 px-6 py-3 text-sm md:text-base text-white/90">
+            <div className="flex items-center gap-2">
+              <dd className="text-2xl font-bold text-white">{standing.position}.</dd>
+              <dt>miejsce w tabeli</dt>
+            </div>
+            <div className="hidden sm:block w-px h-8 bg-white/30"></div>
+            <div className="flex items-center gap-2">
+              <dd className="text-2xl font-bold text-white">{standing.points}</dd>
+              <dt>punktów</dt>
+            </div>
+            <div className="hidden sm:block w-px h-8 bg-white/30"></div>
+            <div className="flex items-center gap-2">
+              <dd className="text-2xl font-bold text-white">
+                {standing.wins}/{standing.played}
+              </dd>
+              <dt>wygranych meczów</dt>
+            </div>
+          </dl>
+        )}
       </div>
 
-      {/* Decorative element */}
       <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
     </section>
   );

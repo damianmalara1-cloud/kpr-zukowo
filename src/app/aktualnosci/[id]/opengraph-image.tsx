@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import news from "@/data/news.json";
 
 export const runtime = "edge";
-export const alt = "KPR Fit Dieta Żukowo — Aktualności";
+export const alt = "OX System KPR Żukowo — Aktualności";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -58,7 +58,7 @@ export default async function OGImage({
               fontWeight: 600,
             }}
           >
-            KPR Fit Dieta Żukowo
+            OX System KPR Żukowo
           </span>
         </div>
         <div

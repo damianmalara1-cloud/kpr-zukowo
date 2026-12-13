@@ -1,121 +1,69 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
-import AwansCelebration from "@/components/baraz/AwansCelebration";
+import HeroSlider from "@/components/HeroSlider";
+import NextMatch from "@/components/NextMatch";
+import LeagueTable from "@/components/LeagueTable";
+import TopScorers from "@/components/TopScorers";
+import { CLUB_NAME, LEAGUE_NAME, LEAGUE_NAME_GEN, SEASON, isClub } from "@/lib/club";
+import { fetchClubMatches, fetchScorers, fetchTable, upcomingMatches } from "@/lib/zprp";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "AWANS! Liga Centralna — wracamy! · KPR Fit Dieta Żukowo",
-  description:
-    "Awans jest nasz. KPR Fit Dieta Żukowo wraca do Ligi Centralnej! Dziękujemy każdemu, kto był z nami przez cały sezon. Tu zaczyna się historia.",
+  title: `${CLUB_NAME} | Klub piłki ręcznej z Żukowa, ${LEAGUE_NAME}`,
+  description: `Oficjalna strona ${CLUB_NAME}. Terminarz, wyniki i tabela ${LEAGUE_NAME_GEN} w sezonie ${SEASON}.`,
   alternates: { canonical: "https://kprzukowo.pl/" },
-  openGraph: {
-    title: "AWANS! Liga Centralna — wracamy!",
-    description:
-      "KPR Fit Dieta Żukowo awansuje do Ligi Centralnej. Dziękujemy całej gminie! #TuZaczynaSięHistoria",
-    url: "https://kprzukowo.pl/",
-    type: "website",
-    locale: "pl_PL",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Awans KPR Fit Dieta Żukowo do Ligi Centralnej",
-      },
-    ],
-  },
 };
 
-export default function Home() {
+export default async function Home() {
+  const [matches, table, scorers] = await Promise.all([fetchClubMatches(), fetchTable(), fetchScorers()]);
+
+  const nextMatch = upcomingMatches(matches)[0] ?? null;
+  const standing = table.find((row) => isClub(row.name)) ?? null;
+  const logos = Object.fromEntries(table.map((row) => [row.name, row.logo]));
+
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden px-4 py-16 text-center text-white md:py-20">
-      {/* === TŁO: zdjęcie świętującej drużyny === */}
-      <Image
-        src="/images/Grupa-7.jpg"
-        alt="Drużyna KPR Fit Dieta Żukowo świętuje awans do Ligi Centralnej"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[center_28%]"
-      />
-      {/* Ciemny overlay dla czytelności napisów (góra + dół mocniej, środek lżej) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-dark/90 via-navy/35 to-black/90" />
-      <div className="absolute inset-0 bg-black/25" />
+    <div>
+      <HeroSlider standing={standing} />
 
-      {/* Konfetti + fajerwerki (canvas) */}
-      <AwansCelebration />
+      {nextMatch && <NextMatch match={nextMatch} logos={logos} />}
 
-      {/* === GÓRA: AWANS === */}
-      <div className="relative z-30 mx-auto flex max-w-5xl flex-col items-center">
-        <p className="animate-awans-pop text-sm font-bold uppercase tracking-[0.5em] text-amber-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] md:text-lg">
-          03 · 06 · 2026 · awans
-        </p>
+      <LeagueTable teams={table} />
 
-        <h1
-          className="animate-awans-pop mt-4 font-display text-huge leading-[0.82]"
-          style={{ animationDelay: "0.1s" }}
-        >
-          <span className="block awans-gold drop-shadow-[0_4px_30px_rgba(0,0,0,0.7)]">
-            AWANS
-          </span>
-          <span className="mt-1 block text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-            JEST NASZ!
-          </span>
-        </h1>
-      </div>
+      <TopScorers scorers={scorers} />
 
-      {/* === DÓŁ: Liga Centralna + CTA === */}
-      <div className="relative z-30 mx-auto flex max-w-4xl flex-col items-center">
-        <div
-          className="animate-awans-pop animate-awans-bob"
-          style={{ animationDelay: "0.35s" }}
-        >
-          <p className="font-display text-big text-red-light drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-            Liga Centralna
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold text-navy mb-6">Nasza filozofia</h2>
+          <p className="text-xl text-gray-600 leading-relaxed mb-8">
+            Budujemy klub, który łączy sportową rywalizację z lokalną społecznością.
+            <br />
+            <span className="font-semibold text-navy">Pełna hala i prawdziwe emocje.</span>
           </p>
-          <p className="mt-1 font-display text-big text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-            WRACAMY! 🔥
-          </p>
-        </div>
-
-        <p
-          className="animate-awans-pop mt-6 max-w-2xl text-sm text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] md:text-lg"
-          style={{ animationDelay: "0.6s" }}
-        >
-          Cały sezon walki, jeden cel. Dziękujemy każdemu, kto był z nami —
-          na hali, przed ekranem, w sercu. To wasza energia nas tu doniosła.
-        </p>
-
-        <p
-          className="animate-awans-pop mt-4 text-xs font-bold uppercase tracking-[0.3em] text-amber-200 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-sm"
-          style={{ animationDelay: "0.7s" }}
-        >
-          #TuZaczynaSięHistoria · #GramyDlaŻukowa
-        </p>
-
-        <div
-          className="animate-awans-pop mt-8 flex flex-col gap-4 sm:flex-row"
-          style={{ animationDelay: "0.85s" }}
-        >
           <Link
-            href="/sezon-zasadniczy"
-            className="group inline-flex items-center justify-center gap-3 bg-white px-9 py-4 text-base font-bold uppercase tracking-wider text-navy transition-transform hover:scale-105"
+            href="/o-klubie"
+            className="text-red hover:text-red-dark font-semibold transition-colors inline-flex items-center gap-2 group"
           >
-            Sezon i tabela
-            <span className="text-2xl transition-transform group-hover:translate-x-1" aria-hidden="true">
-              →
-            </span>
+            Historia klubu
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
           </Link>
-          <a
-            href="https://www.facebook.com/kprzukowo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 border-2 border-white/80 px-9 py-4 text-base font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/10"
-          >
-            Świętuj z nami
-          </a>
         </div>
-      </div>
-    </main>
+      </section>
+
+      <section className="py-16 bg-navy text-white">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-6">Kibice i społeczność</h2>
+          <p className="text-gray-300 mb-8">
+            Dzieci, rodziny, sąsiedzi. Każdy mecz w Żukowie to spotkanie całej okolicy.
+          </p>
+          <Link
+            href="/kibice"
+            className="inline-block bg-white hover:bg-gray-100 text-navy font-semibold py-3 px-8 rounded-lg transition-colors"
+          >
+            Jak kibicować
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -4,16 +4,12 @@ import Image from "next/image";
 const footerLinks = {
   klub: [
     { href: "/o-klubie", label: "O klubie" },
-    { href: "/druzyna", label: "Drużyna" },
+    { href: "/kibice", label: "Kibice" },
     { href: "/kontakt", label: "Kontakt" },
   ],
   mecze: [
     { href: "/mecze", label: "Terminarz" },
     { href: "/aktualnosci", label: "Aktualności" },
-  ],
-  wspolpraca: [
-    { href: "/mecenasi", label: "Klub Biznesu" },
-    { href: "/sponsorzy", label: "Sponsorzy" },
   ],
 };
 
@@ -21,7 +17,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo & Description */}
           <div className="col-span-1 text-center md:text-left">
             <Link href="/" className="inline-block mb-4">
@@ -61,23 +57,6 @@ export default function Footer() {
             <h3 className="font-semibold text-lg mb-4">Mecze</h3>
             <ul className="space-y-2">
               {footerLinks.mecze.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Współpraca */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Współpraca</h3>
-            <ul className="space-y-2">
-              {footerLinks.wspolpraca.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -146,7 +125,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-navy-light mt-8 pt-8 text-center">
           <p className="text-gray-300 text-sm">
-            &copy; {new Date().getFullYear()} KPR Fit Dieta Żukowo. Wszystkie prawa zastrzeżone.
+            &copy; {new Date().getFullYear()} OX System KPR Żukowo. Wszystkie prawa zastrzeżone.
           </p>
         </div>
       </div>

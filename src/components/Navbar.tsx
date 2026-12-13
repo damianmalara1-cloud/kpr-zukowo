@@ -15,22 +15,8 @@ interface NavItem {
 const navItems: NavItem[] = [
   { href: "/", label: "Strona główna" },
   { href: "/mecze", label: "Mecze" },
-  {
-    label: "Klub",
-    children: [
-      { href: "/o-klubie", label: "O klubie" },
-      { href: "/druzyna", label: "Drużyna" },
-    ],
-  },
+  { href: "/o-klubie", label: "O klubie" },
   { href: "/kibice", label: "Kibice" },
-  {
-    href: "/wspolpraca",
-    label: "Współpraca",
-    children: [
-      { href: "/sponsorzy", label: "Sponsorzy" },
-      { href: "/mecenasi", label: "Klub Biznesu" },
-    ],
-  },
   { href: "/aktualnosci", label: "Aktualności" },
   { href: "/kontakt", label: "Kontakt" },
 ];

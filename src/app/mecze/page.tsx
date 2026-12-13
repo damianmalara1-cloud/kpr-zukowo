@@ -1,50 +1,63 @@
-import Link from "next/link";
-import matches from "@/data/matches.json";
+import type { Metadata } from "next";
+import LeagueTable from "@/components/LeagueTable";
+import { CLUB_NAME, LEAGUE_NAME, SEASON, ZPRP_URL } from "@/lib/club";
+import { formatDayNumber, formatMonthShort, formatYear } from "@/lib/format";
+import { fetchClubMatches, fetchTable, upcomingMatches, type ClubMatch } from "@/lib/zprp";
 
-function formatDate(dateString: string) {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("pl-PL", {
-    day: "numeric",
-    month: "short",
-  });
-}
+export const revalidate = 3600;
 
-function formatFullDate(dateString: string) {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("pl-PL", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
-export const metadata = {
-  title: "Mecze | KPR Fit Dieta Żukowo",
-  description: "Terminarz meczów KPR Fit Dieta Żukowo. Sprawdź kiedy gramy!",
+export const metadata: Metadata = {
+  title: `Mecze | ${CLUB_NAME}`,
+  description: `Terminarz i wyniki ${CLUB_NAME} w sezonie ${SEASON}. ${LEAGUE_NAME} Mężczyzn.`,
+  alternates: { canonical: "https://kprzukowo.pl/mecze" },
 };
 
-// Mecz jest "nadchodzący" dopóki nie minęło 3h od początku — wtedy wpada do "rozegranych".
-const MATCH_DURATION_MS = 3 * 60 * 60 * 1000;
-
-function getMatchEndTime(match: { date: string; time: string }) {
-  return new Date(`${match.date}T${match.time}:00`).getTime() + MATCH_DURATION_MS;
+function DateBox({ match, tone }: { match: ClubMatch; tone: string }) {
+  return (
+    <div className={`w-20 sm:w-24 flex-shrink-0 flex flex-col items-center justify-center p-3 sm:p-4 ${tone}`}>
+      {match.tbc ? (
+        <>
+          <span className="text-sm font-bold uppercase">{formatMonthShort(match.date)}</span>
+          <span className="text-xs">{formatYear(match.date)}</span>
+        </>
+      ) : (
+        <>
+          <span className="text-2xl font-bold">{formatDayNumber(match.date)}</span>
+          <span className="text-sm uppercase">{formatMonthShort(match.date)}</span>
+        </>
+      )}
+    </div>
+  );
 }
 
-export default function MeczePage() {
-  const now = Date.now();
+function Badge({ isHome }: { isHome: boolean }) {
+  return (
+    <span className={`text-xs px-2 py-0.5 rounded ${isHome ? "bg-navy text-white" : "bg-gray-200 text-gray-700"}`}>
+      {isHome ? "DOM" : "WYJAZD"}
+    </span>
+  );
+}
 
-  const upcomingMatches = matches.matches
-    .filter((match) => getMatchEndTime(match) >= now)
-    .sort((a, b) => getMatchEndTime(a) - getMatchEndTime(b));
+function result(match: ClubMatch): "W" | "R" | "P" | null {
+  if (match.scoreHome === null || match.scoreAway === null) return null;
+  const ours = match.isHome ? match.scoreHome : match.scoreAway;
+  const theirs = match.isHome ? match.scoreAway : match.scoreHome;
+  return ours > theirs ? "W" : ours < theirs ? "P" : "R";
+}
 
-  const pastMatches = matches.matches
-    .filter((match) => getMatchEndTime(match) < now)
-    .sort((a, b) => getMatchEndTime(b) - getMatchEndTime(a));
+const RESULT_STYLE = {
+  W: { label: "Wygrana", className: "bg-green-700 text-white" },
+  R: { label: "Remis", className: "bg-gray-500 text-white" },
+  P: { label: "Porażka", className: "bg-red text-white" },
+} as const;
+
+export default async function MeczePage() {
+  const [matches, table] = await Promise.all([fetchClubMatches(), fetchTable()]);
+  const played = matches.filter((m) => m.scoreHome !== null).reverse();
+  const upcoming = upcomingMatches(matches);
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
       <div className="relative text-white pt-32 pb-16 bg-navy">
         <div
           className="absolute inset-0 bg-cover"
@@ -54,113 +67,106 @@ export default function MeczePage() {
         <div className="relative max-w-6xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Mecze</h1>
           <p className="text-xl text-gray-200">
-            Terminarz sezonu {matches.season}
+            {LEAGUE_NAME}, sezon {SEASON}
           </p>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        {/* Nadchodzące mecze */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold text-navy mb-6">Nadchodzące mecze</h2>
-
-          {upcomingMatches.length === 0 ? (
-            <p className="text-gray-500">Brak zaplanowanych meczów.</p>
-          ) : (
-            <div className="space-y-4">
-              {upcomingMatches.map((match) => (
-                <Link
-                  key={match.id}
-                  href={`/mecze/${match.id}`}
-                  className="block bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden"
-                >
-                  <div className="flex items-stretch">
-                    {/* Date */}
-                    <div className={`w-24 flex-shrink-0 flex flex-col items-center justify-center p-4 ${
-                      match.isHome ? "bg-navy text-white" : "bg-gray-200 text-gray-700"
-                    }`}>
-                      <span className="text-2xl font-bold">{formatDate(match.date).split(" ")[0]}</span>
-                      <span className="text-sm uppercase">{formatDate(match.date).split(" ")[1]}</span>
-                    </div>
-
-                    {/* Match info */}
-                    <div className="flex-1 p-4 flex items-center justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className={`text-xs px-2 py-0.5 rounded ${
-                            match.isHome
-                              ? "bg-navy text-white"
-                              : "bg-gray-200 text-gray-600"
-                          }`}>
-                            {match.isHome ? "DOM" : "WYJAZD"}
-                          </span>
-                          {match.matchSponsor && (
-                            <span className="text-xs px-2 py-0.5 rounded bg-red text-white">
-                              Sponsor: {match.matchSponsor}
-                            </span>
-                          )}
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        {matches.length === 0 ? (
+          <div className="bg-white rounded-xl shadow-md p-8 text-center">
+            <p className="text-gray-600 mb-4">
+              Nie udało się teraz pobrać terminarza z serwisu ZPRP. Spróbuj za chwilę albo zajrzyj bezpośrednio tam.
+            </p>
+            <a
+              href={ZPRP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-red hover:text-red-dark font-semibold underline"
+            >
+              Terminarz na zprp.pl
+            </a>
+          </div>
+        ) : (
+          <>
+            <section className="mb-16" aria-labelledby="nadchodzace">
+              <h2 id="nadchodzace" className="text-2xl font-bold text-navy mb-6">
+                Nadchodzące mecze
+              </h2>
+              {upcoming.length === 0 ? (
+                <p className="text-gray-500">Brak zaplanowanych meczów.</p>
+              ) : (
+                <ul className="space-y-4">
+                  {upcoming.map((match) => (
+                    <li key={match.id} className="bg-white rounded-xl shadow-md overflow-hidden flex items-stretch">
+                      <DateBox match={match} tone={match.isHome ? "bg-navy text-white" : "bg-gray-200 text-gray-700"} />
+                      <div className="flex-1 min-w-0 p-4">
+                        <div className="mb-1">
+                          <Badge isHome={match.isHome} />
                         </div>
-                        <h3 className="font-semibold text-lg">
-                          KPR Fit Dieta Żukowo vs {match.opponent}
+                        <h3 className="font-semibold text-base sm:text-lg text-navy">
+                          {match.home} <span className="text-gray-400 font-normal">vs</span> {match.away}
                         </h3>
                         <p className="text-gray-500 text-sm">
-                          {match.time} • {match.venue}
+                          {match.tbc
+                            ? "Termin do potwierdzenia"
+                            : [match.time, match.venue].filter(Boolean).join(" • ")}
                         </p>
                       </div>
-                      <div className="text-navy">
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-        {/* Rozegrane mecze */}
-        {pastMatches.length > 0 && (
-          <section>
-            <h2 className="text-2xl font-bold text-navy mb-6">Rozegrane mecze</h2>
-            <div className="space-y-4">
-              {pastMatches.map((match) => (
-                <Link
-                  key={match.id}
-                  href={`/mecze/${match.id}`}
-                  className="block bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden opacity-75 hover:opacity-100"
-                >
-                  <div className="flex items-stretch">
-                    {/* Date */}
-                    <div className="w-24 flex-shrink-0 flex flex-col items-center justify-center p-4 bg-gray-100 text-gray-500">
-                      <span className="text-2xl font-bold">{formatDate(match.date).split(" ")[0]}</span>
-                      <span className="text-sm uppercase">{formatDate(match.date).split(" ")[1]}</span>
-                    </div>
-
-                    {/* Match info */}
-                    <div className="flex-1 p-4 flex items-center justify-between">
-                      <div>
-                        <h3 className="font-semibold text-lg text-gray-700">
-                          KPR Fit Dieta Żukowo vs {match.opponent}
-                        </h3>
-                        <p className="text-gray-400 text-sm">
-                          {match.venue}
-                        </p>
-                      </div>
-                      {match.score && (
-                        <div className="text-2xl font-bold text-navy">
-                          {match.score}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
+            {played.length > 0 && (
+              <section aria-labelledby="rozegrane">
+                <h2 id="rozegrane" className="text-2xl font-bold text-navy mb-6">
+                  Rozegrane mecze
+                </h2>
+                <ul className="space-y-4">
+                  {played.map((match) => {
+                    const r = result(match);
+                    return (
+                      <li key={match.id}>
+                        <a
+                          href={match.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden flex items-stretch"
+                        >
+                          <DateBox match={match} tone="bg-gray-100 text-gray-600" />
+                          <div className="flex-1 min-w-0 p-4 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 mb-1">
+                                <Badge isHome={match.isHome} />
+                                {r && (
+                                  <span className={`text-xs px-2 py-0.5 rounded ${RESULT_STYLE[r].className}`}>
+                                    {RESULT_STYLE[r].label}
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="font-semibold text-base sm:text-lg text-gray-800">
+                                {match.home} <span className="text-gray-400 font-normal">vs</span> {match.away}
+                              </h3>
+                              <p className="text-gray-500 text-sm">Protokół na zprp.pl</p>
+                            </div>
+                            <div className="text-xl sm:text-2xl font-bold text-navy whitespace-nowrap tabular-nums">
+                              {match.scoreHome}:{match.scoreAway}
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+          </>
         )}
       </div>
+
+      <LeagueTable teams={table} />
     </div>
   );
 }

@@ -1,25 +1,9 @@
 import { TrophyIcon, UsersIcon, SeedlingIcon, HeartIcon, ChartIcon, HomeIcon } from "@/components/Icons";
-import BoardMembers from "@/components/BoardMembers";
 
 export const metadata = {
-  title: "O klubie | KPR Fit Dieta Żukowo",
-  description: "Historia i misja KPR Fit Dieta Żukowo. Poznaj nasz klub piłki ręcznej.",
+  title: "O klubie | OX System KPR Żukowo",
+  description: "Historia i misja OX System KPR Żukowo. Poznaj nasz klub piłki ręcznej.",
 };
-
-const boardMembers: { name: string; role: string; description: string; image?: string }[] = [
-  {
-    name: "Serge Bosca",
-    role: "Prezes Klubu",
-    description: "Doświadczony menedżer sportowy i biznesowy, od lat związany z zarządzaniem organizacjami sportowymi w Polsce (m.in. PGE Wybrzeże Gdańsk, Polski Związek Rugby). W KPR Fit Dieta Żukowo odpowiada za strategiczny rozwój klubu, budowę stabilnych struktur oraz długofalową wizję opartą na współpracy i profesjonalizacji.",
-    image: "/images/staff/Serge_Bosca.png",
-  },
-  {
-    name: "Damian Malara",
-    role: "Sekretarz Klubu",
-    description: "Od lat związany z piłką ręczną, multimedalista mistrzostw Polski w kategoriach juniorskich. Posiada doświadczenie w biznesie i budowaniu struktur organizacyjnych, aktywnie angażując się w rozwój młodzieży oraz długofalowy rozwój klubu.",
-    image: "/images/Damian_Malara.jpg",
-  },
-];
 
 export default function OKlubiePage() {
   return (
@@ -34,7 +18,7 @@ export default function OKlubiePage() {
         <div className="relative max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">O klubie</h1>
           <p className="text-xl text-gray-200">
-            KPR Fit Dieta Żukowo – piłka ręczna, emocje i społeczność
+            OX System KPR Żukowo – piłka ręczna, emocje i społeczność
           </p>
         </div>
       </div>
@@ -48,8 +32,8 @@ export default function OKlubiePage() {
               „Budujemy klub, który łączy sportową rywalizację z lokalną społecznością.
               <br />
               <span className="font-semibold text-navy">
-                Darmowe wejście, pełna hala i prawdziwe emocje.
-              </span>"
+                Pełna hala i prawdziwe emocje.
+              </span>”
             </p>
           </div>
 
@@ -90,7 +74,7 @@ export default function OKlubiePage() {
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-navy mb-4 text-center">Historia klubu</h2>
           <p className="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
-            Od sekcji w klubie wielosekcyjnym do samodzielnego klubu w I Lidze — droga KPR Żukowo przez kolejne szczeble polskiej piłki ręcznej.
+            Od sekcji w klubie wielosekcyjnym do Ligi Centralnej. Droga KPR Żukowo przez kolejne szczeble polskiej piłki ręcznej.
           </p>
 
           {/* Timeline */}
@@ -142,7 +126,17 @@ export default function OKlubiePage() {
               {
                 year: "2024/2025",
                 title: "KPR Fit Dieta Żukowo — nowy rozdział",
-                description: "We wrześniu 2024 klub zmienia nazwę na KPR Fit Dieta Żukowo. Po sezonie w Lidze Centralnej drużyna rozpoczyna rywalizację w I Lidze. Prezesem zostaje Serge Bosca — doświadczony menedżer sportowy, wcześniej związany z PGE Wybrzeże Gdańsk i Polskim Związkiem Rugby.",
+                description: "We wrześniu 2024 klub zmienia nazwę na KPR Fit Dieta Żukowo. Po sezonie w Lidze Centralnej drużyna rozpoczyna rywalizację w I Lidze.",
+              },
+              {
+                year: "2025/2026",
+                title: "Awans do Ligi Centralnej",
+                description: "Po sezonie zasadniczym I Ligi i Turnieju Mistrzów w Kielcach o awansie decyduje dwumecz z Anilaną Łódź. W Żukowie pada remis 35:35, a rewanż w Łodzi 3 czerwca 2026 daje drużynie awans.",
+              },
+              {
+                year: "2026/2027",
+                title: "OX System KPR Żukowo",
+                description: "Klub wraca do Ligi Centralnej i gra w niej pod nazwą OX System KPR Żukowo.",
               },
             ].map((item, index) => (
               <div key={index} className={`relative flex items-start mb-10 last:mb-0 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
@@ -160,19 +154,6 @@ export default function OKlubiePage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Zarząd klubu */}
-      <section className="py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-navy mb-8 text-center">Zarząd klubu</h2>
-          <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-            Za codzienne funkcjonowanie klubu odpowiadają ludzie oddani idei rozwoju
-            piłki ręcznej w naszym regionie.
-          </p>
-
-          <BoardMembers members={boardMembers} />
         </div>
       </section>
 
