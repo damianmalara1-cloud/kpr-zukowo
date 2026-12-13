@@ -1,3 +1,4 @@
+import { CONTACTS } from "@/data/partners";
 import { TrophyIcon, UsersIcon, SeedlingIcon, HeartIcon, ChartIcon, HomeIcon } from "@/components/Icons";
 
 export const metadata = {
@@ -154,6 +155,34 @@ export default function OKlubiePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Więcej niż pierwsza drużyna */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-navy mb-6 text-center">Więcej niż pierwsza drużyna</h2>
+          <p className="text-lg text-gray-600 leading-relaxed text-center">
+            KPR Żukowo angażuje się w szkolenie dzieci i młodzieży, popularyzację sportu oraz programy wspierające
+            aktywność fizyczną. Klub organizuje wydarzenia dla najmłodszych, w tym Kaszubską Ligę Piłki Ręcznej i
+            turniej Energa Kaszuby Cup. W 2026 roku przedstawiciele klubu zaangażowali się także w organizację
+            Mistrzostw Polski Masters.
+          </p>
+        </div>
+      </section>
+
+      {/* Zarząd i biuro */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-5xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-navy mb-10 text-center">Zarząd i biuro klubu</h2>
+          <ul className="grid md:grid-cols-3 gap-6">
+            {CONTACTS.map((person) => (
+              <li key={person.name} className="bg-white rounded-xl shadow-sm p-6 text-center">
+                <p className="font-bold text-xl text-navy">{person.name}</p>
+                <p className="text-red font-medium mt-1">{person.role}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

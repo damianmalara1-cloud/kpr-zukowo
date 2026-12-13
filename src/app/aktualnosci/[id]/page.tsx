@@ -109,13 +109,13 @@ export default async function ArticlePage({ params }: PageProps) {
       {/* Content */}
       <div className="max-w-3xl mx-auto px-4 py-12">
         {article.image && (
-          <div className="relative w-full h-[400px] mb-8">
+          <div className="relative w-full max-w-md mx-auto aspect-[4/5] mb-8">
             <Image
               src={article.image}
               alt={article.title}
               fill
               className="rounded-2xl shadow-lg object-cover"
-              sizes="(max-width: 768px) 100vw, 768px"
+              sizes="(max-width: 480px) 100vw, 448px"
               priority
             />
           </div>

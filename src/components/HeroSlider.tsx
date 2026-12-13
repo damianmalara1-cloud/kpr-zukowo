@@ -13,11 +13,11 @@ export default function HeroSlider({ standing }: HeroSliderProps) {
     <section className="relative min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src="/images/Grupa-7.jpg"
-          alt="Drużyna KPR Żukowo świętuje awans do Ligi Centralnej, czerwiec 2026"
+          src="/images/druzyna-2026-27.jpg"
+          alt={`Drużyna ${CLUB_NAME} w sezonie ${SEASON}`}
           fill
           sizes="100vw"
-          className="object-cover object-top"
+          className="object-cover object-[center_35%]"
           priority
           quality={85}
         />

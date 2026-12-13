@@ -4,7 +4,7 @@
  * Gdy ZPRP zmieni wygląd strony albo nie odpowiada, funkcje zwracają pusty wynik,
  * a strona pokazuje odnośnik do ZPRP zamiast danych.
  */
-import { ZPRP_LEAGUE, isClub } from "./club";
+import { ZPRP_LEAGUE, ZPRP_TEAM_ID, isClub } from "./club";
 
 const BASE = "https://rozgrywki.zprp.pl/";
 const REVALIDATE = 3600;
@@ -217,6 +217,58 @@ export async function fetchScorers(): Promise<Scorer[]> {
         matches: n(c[4]),
         goals: n(c[5]),
       }));
+  } catch {
+    return [];
+  }
+}
+
+export interface Player {
+  /** „Grzegorz Dorsz" */
+  name: string;
+  /** pozycja wg ZPRP: Bramkarz, Rozgrywający, Skrzydłowy, Obrotowy */
+  position: string;
+  /** numer z koszulki z ostatnich protokołów meczowych; null, gdy zawodnik w nich nie grał */
+  number: number | null;
+}
+
+/** Numery koszulek naszego zespołu z protokołu jednego meczu: NAZWISKO → numer. */
+async function jerseyNumbers(match: ClubMatch): Promise<Map<string, number>> {
+  const html = await get(`${league}&Mecz=${match.id}`);
+  // protokół ma dwie tabele składów: pierwsza gospodarzy, druga gości
+  const table = html.split('id="resultsData"')[match.isHome ? 1 : 2]?.split("</table>")[0] ?? "";
+  const out = new Map<string, number>();
+  for (const row of table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+    const surname = />\s*(?:<img[^>]*>\s*)*([A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ' -]+?)\s*</.exec(row[1])?.[1];
+    const num = /id="circle">\s*(\d+)/.exec(row[1])?.[1];
+    if (surname && num) out.set(surname.trim(), Number(num));
+  }
+  return out;
+}
+
+/** Kadra zgłoszona do rozgrywek (strona drużyny w ZPRP). Pusta lista, gdy ZPRP nie odpowiada. */
+export async function fetchRoster(): Promise<Player[]> {
+  try {
+    const html = await get(`?Sezon=${L.sezon}&Druzyna=${ZPRP_TEAM_ID}&Rozgrywki=${L.rozgrywki}`);
+    const list = html.split('id="clubsList"')[1]?.split("</table>")[0] ?? "";
+    const players = [...list.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+      .map((r) => [...r[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => decode(c[1])))
+      // komórki: lp., zdjęcie, NAZWISKO Imię, data urodzenia, wzrost/waga, pozycja
+      .filter((c) => c.length >= 6 && c[2] && c[5])
+      .map((c) => ({ raw: c[2], position: c[5] }));
+
+    // numery z trzech ostatnich rozegranych meczów (nowsze wygrywają)
+    const numbers = new Map<string, number>();
+    try {
+      const played = (await fetchClubMatches()).filter((m) => m.scoreHome !== null).slice(-3);
+      for (const m of played) for (const [k, v] of await jerseyNumbers(m)) numbers.set(k, v);
+    } catch {
+      // bez numerów kadra i tak się wyświetli
+    }
+
+    return players.map((p) => {
+      const surname = /^(.+?)\s+\S+$/.exec(p.raw)?.[1] ?? p.raw;
+      return { name: personName(p.raw), position: p.position, number: numbers.get(surname) ?? null };
+    });
   } catch {
     return [];
   }

@@ -112,7 +112,7 @@ export default function KibicePage() {
               <div>
                 <h3 className="font-semibold text-navy mb-1">Obserwuj nas w social media</h3>
                 <p className="text-gray-600 text-sm">
-                  Bądź na bieżąco z życiem klubu. Relacje, zapowiedzi, kulisy.
+                  Relacje, zapowiedzi, kulisy. Gdy mecz jest transmitowany, link do YouTube podajemy na Facebooku w dniu spotkania.
                 </p>
               </div>
             </div>

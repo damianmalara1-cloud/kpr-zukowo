@@ -55,7 +55,7 @@ export default function AktualnosciPage() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-48 md:h-full object-cover"
+                        className="w-full h-64 md:h-full md:max-h-80 object-cover object-top"
                       />
                     </div>
                   )}

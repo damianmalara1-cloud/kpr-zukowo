@@ -1,3 +1,4 @@
+import { CONTACTS } from "@/data/partners";
 import { LocationIcon, MailIcon, PhoneIcon } from "@/components/Icons";
 import ContactForm from "./ContactForm";
 
@@ -102,6 +103,25 @@ export default function KontaktPage() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Osoby do kontaktu */}
+            <div className="mt-12">
+              <h3 className="font-semibold text-navy mb-4">Zadzwoń do nas</h3>
+              <ul className="space-y-3">
+                {CONTACTS.map((person) => (
+                  <li key={person.name} className="bg-white rounded-lg p-4 border border-gray-200">
+                    <p className="font-medium text-navy">{person.name}</p>
+                    <p className="text-sm text-gray-500">{person.role}</p>
+                    <a
+                      href={`tel:+48${person.phone.replace(/\s/g, "")}`}
+                      className="mt-1 inline-block font-semibold text-red hover:text-red-dark transition-colors tabular-nums"
+                    >
+                      {person.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Tematy kontaktu */}

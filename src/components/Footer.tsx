@@ -4,7 +4,9 @@ import Image from "next/image";
 const footerLinks = {
   klub: [
     { href: "/o-klubie", label: "O klubie" },
+    { href: "/druzyna", label: "Drużyna" },
     { href: "/kibice", label: "Kibice" },
+    { href: "/wspolpraca", label: "Współpraca" },
     { href: "/kontakt", label: "Kontakt" },
   ],
   mecze: [
