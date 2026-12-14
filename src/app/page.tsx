@@ -8,7 +8,7 @@ import TopScorers from "@/components/TopScorers";
 import Partners from "@/components/Partners";
 import TeamCrest from "@/components/TeamCrest";
 import news from "@/data/news.json";
-import { CLUB_NAME, LEAGUE_NAME, LEAGUE_NAME_GEN, SEASON, isClub } from "@/lib/club";
+import { CLUB_NAME, LEAGUE_NAME, LEAGUE_NAME_GEN, SEASON } from "@/lib/club";
 import { formatLongDate } from "@/lib/format";
 import { fetchClubMatches, fetchScorers, fetchTable, upcomingMatches, type ClubMatch } from "@/lib/zprp";
 
@@ -78,13 +78,12 @@ export default async function Home() {
 
   const nextMatch = upcomingMatches(matches)[0] ?? null;
   const lastMatch = matches.filter((m) => m.scoreHome !== null).at(-1) ?? null;
-  const standing = table.find((row) => isClub(row.name)) ?? null;
   const logos = Object.fromEntries(table.map((row) => [row.name, row.logo]));
   const latestNews = [...news.news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
     <div>
-      <HeroSlider standing={standing} />
+      <HeroSlider />
 
       {lastMatch && <LastResult match={lastMatch} logos={logos} />}
 

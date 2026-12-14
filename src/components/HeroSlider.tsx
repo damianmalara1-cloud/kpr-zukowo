@@ -1,14 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CLUB_NAME, LEAGUE_NAME, SEASON } from "@/lib/club";
-import type { TableRow } from "@/lib/zprp";
 
-interface HeroSliderProps {
-  /** wiersz naszego zespołu w tabeli; bez niego pasek liczb się nie pokazuje */
-  standing?: TableRow | null;
-}
-
-export default function HeroSlider({ standing }: HeroSliderProps) {
+export default function HeroSlider() {
   return (
     <section className="relative min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
@@ -34,7 +28,7 @@ export default function HeroSlider({ standing }: HeroSliderProps) {
         </h1>
         <p className="text-xl md:text-2xl text-white mb-8">{CLUB_NAME}. Piłka ręczna z Kaszub.</p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
             href="/mecze"
             className="bg-red hover:bg-red-dark text-white font-semibold py-4 px-10 rounded-lg text-lg hover:scale-[1.02] shadow-lg transition-[background-color,transform]"
@@ -49,27 +43,6 @@ export default function HeroSlider({ standing }: HeroSliderProps) {
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </Link>
         </div>
-
-        {standing && (
-          <dl className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 md:gap-x-10 rounded-xl bg-navy-dark/70 px-6 py-3 text-sm md:text-base text-white/90">
-            <div className="flex items-center gap-2">
-              <dd className="text-2xl font-bold text-white">{standing.position}.</dd>
-              <dt>miejsce w tabeli</dt>
-            </div>
-            <div className="hidden sm:block w-px h-8 bg-white/30"></div>
-            <div className="flex items-center gap-2">
-              <dd className="text-2xl font-bold text-white">{standing.points}</dd>
-              <dt>punktów</dt>
-            </div>
-            <div className="hidden sm:block w-px h-8 bg-white/30"></div>
-            <div className="flex items-center gap-2">
-              <dd className="text-2xl font-bold text-white">
-                {standing.wins}/{standing.played}
-              </dd>
-              <dt>wygranych meczów</dt>
-            </div>
-          </dl>
-        )}
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
